@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安装与使用文档
+    url: https://github.com/SeanLiu1995/ClevoControlPanel/blob/main/docs/install.md
+    about: 安装、升级、卸载、与原厂控制中心共存
+  - name: 常见问题
+    url: https://github.com/SeanLiu1995/ClevoControlPanel/blob/main/docs/faq.md
+    about: 缺 DLL、指令被拒（121）、功能灰掉、热键冲突等
+  - name: 兼容性与硬件
+    url: https://github.com/SeanLiu1995/ClevoControlPanel/blob/main/docs/compatibility.md
+    about: EC 通道、能力矩阵、已实测机型

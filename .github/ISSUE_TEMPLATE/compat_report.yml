@@ -1,0 +1,96 @@
+name: 机型兼容性反馈
+description: 告知你的机型与各功能实测结果，用于完善兼容性表
+title: "[兼容性] <品牌> <型号>"
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        填写后会被汇总进 [docs/compatibility.md](../../blob/main/docs/compatibility.md) 的「已实测机型」表。
+        不需要逐项都测，标出确定可用或确定不可用的项目即可。
+  - type: input
+    id: model
+    attributes:
+      label: 机型 / 主板型号
+      placeholder: 神舟 HASEE / NH5x_7xRCx,RDx
+    validations:
+      required: true
+
+  - type: input
+    id: bios
+    attributes:
+      label: BIOS 版本与日期
+      placeholder: INSYDE 1.07.13wTHZX4 / 2019-08-21
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: 系统版本
+      placeholder: Windows 10 22H2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: channel
+    attributes:
+      label: 连接通道
+      options:
+        - InsydeDCHU + AcpiBridge
+        - WMI (CLEVO_GET)
+        - 两者都不可用
+    validations:
+      required: true
+
+  - type: dropdown
+    id: oem
+    attributes:
+      label: 原厂控制中心
+      options:
+        - 已安装且服务运行中
+        - 已安装但已挂起
+        - 未安装
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: features
+    attributes:
+      label: 实测可用的功能（勾选确实能生效的）
+      options:
+        - label: 电源模式四档
+        - label: Turbo 强冷
+        - label: 风扇策略（自动/静音/无噪/最大 等）
+        - label: 风扇转速偏移
+        - label: 风扇除尘
+        - label: 高温应急强冷
+        - label: RGB 键盘灯效（整区）
+        - label: 单色背光与亮度
+        - label: 电池充电上限
+        - label: 起充点调节
+        - label: 显卡 MUX 切换
+        - label: 刷新率切换
+        - label: Fn 锁定
+        - label: 禁用 Win 键
+        - label: Win / Fn 互换（NVRAM）
+        - label: 精确触控板开关
+        - label: 护眼蓝光滤镜
+
+  - type: textarea
+    id: unsupported
+    attributes:
+      label: 明确不支持或异常的项目
+      description: 写明现象与提示文字，例如「电池充电上限：当前机型 EC 不支持」
+
+  - type: textarea
+    id: matrix
+    attributes:
+      label: 硬件能力矩阵截图
+      placeholder: 直接粘贴截图
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 其他补充
+      description: 例如风扇控制权归属、双风扇/单风扇、是否为同一模具的其他品牌机型

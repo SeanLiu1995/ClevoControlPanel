@@ -1,0 +1,116 @@
+name: Bug 反馈
+description: 功能异常、崩溃、指令被拒绝等问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量填全机型与连接信息，否则无法复现蓝天 EC 相关的差异。
+        提交前建议先看 [常见问题](../../blob/main/docs/faq.md)。
+  - type: input
+    id: version
+    attributes:
+      label: 程序版本
+      description: 面板底部或关于信息里的版本号，或发行包文件名
+      placeholder: 2.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: 机型 / 主板型号
+      description: 可用 `Get-CimInstance Win32_ComputerSystem | Select Manufacturer,Model` 获取
+      placeholder: HASEE / NH5x_7xRCx,RDx
+    validations:
+      required: true
+
+  - type: input
+    id: bios
+    attributes:
+      label: BIOS 版本
+      description: 可用 `Get-CimInstance Win32_BIOS | Select SMBIOSBIOSVersion` 获取
+      placeholder: 1.07.13wTHZX4
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: 系统版本
+      placeholder: Windows 11 23H2 (22631.4317)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: channel
+    attributes:
+      label: 面板右上角显示的连接状态
+      options:
+        - 已通过 InsydeDCHU + AcpiBridge 连接 EC
+        - 已通过 WMI (CLEVO_GET) 连接 EC
+        - 检测到 ACPI，但缺少 AcpiBridge 驱动
+        - 未找到 InsydeDCHU.dll
+        - 未检测到蓝天 ACPI/WMI 控制接口
+        - 模拟模式（未连接硬件）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: admin
+    attributes:
+      label: 是否以管理员身份运行
+      options:
+        - 是
+        - 否
+    validations:
+      required: true
+
+  - type: dropdown
+    id: oem
+    attributes:
+      label: 原厂服务 CCDCHUService 状态
+      options:
+        - 运行中
+        - 已挂起
+        - 未安装原厂控制中心
+        - 不确定
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从启动到出问题的完整操作序列
+      placeholder: |
+        1. 打开「散热与风扇」
+        2. 选择「静音」
+        3. 观察 10 分钟，转速无变化
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果 / 实际结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: matrix
+    attributes:
+      label: 硬件能力矩阵
+      description: 「诊断 → 硬件能力矩阵」的截图或文本，能最快定位是不是 EC 不支持
+      placeholder: 直接粘贴截图
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索过现有 Issue，没有重复
+          required: true
+        - label: 我使用的是官方 Releases 中的发行包
+          required: true
