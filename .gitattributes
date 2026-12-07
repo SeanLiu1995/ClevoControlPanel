@@ -1,0 +1,18 @@
+# 统一换行符，避免 Windows 上的 CRLF 污染 diff
+* text=auto eol=lf
+
+# 文档保持原样
+*.md text eol=lf
+LICENSE text eol=lf
+
+# PowerShell 脚本在 Windows 上使用 CRLF 更稳妥
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+
+# 二进制与资源
+*.exe binary
+*.dll binary
+*.png binary
+*.ico binary
+*.zip binary
+*.woff2 binary
