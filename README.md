@@ -70,6 +70,7 @@
 | 已验证机型 | 见 [docs/compatibility.md](docs/compatibility.md)，欢迎在 Issue 里补充你的机型与 EC 版本 |
 
 各功能的可用性**按机型逐项判定**：比如老模具没有 MUX、没有 RGB 整区背光、EC 不提供电池充电上限，对应开关会显示为不可用，不影响其余功能。
+原项目链接：https://github.com/xukuncai-hub/ClevoControlPanel
 
 ## 常见问题
 
